@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cdc}{\operatorname{CDC}}
+\title{Odd cycles in graphs with a common canonical double cover}
+\author{AI-generated research note}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove both assertions of Russell Mizzi's conjecture on odd cycles
+in finite graphs with a common canonical double cover. The proof extracts
+a cycle in a graph of permutation orbits. One traversal of this cycle acts
+as a reflection on the smallest orbit. Its fixed points and transpositions
+give the required simple cycles. In the asymmetric case the two simple
+cycles can also be chosen vertex-disjoint.
+\end{abstract}
+
+\section{Statement and reduction}
+Write $C_n$ for the simple cycle on $n\geq 3$ vertices. Containment means
+containment as a subgraph, so extra edges between cycle vertices are allowed.
+The canonical double cover $\cdc(G)$ of a finite simple undirected graph
+$G$ has vertices $(v,i)$, $i\in\{0,1\}$. It joins $(v,i)$ to $(w,1-i)$
+whenever $v$ is adjacent to $w$. A graph is asymmetric if its only
+automorphism is the identity. It is unstable if its cover has automorphisms
+beyond those induced by automorphisms of the graph and the global exchange
+of the two layers.
+
+\begin{theorem}\label{thm}
+Let the graphs be finite, simple, connected and non-bipartite. Then
+both assertions of the conjecture in Section~7 of \cite{Mizzi} hold.
+\begin{enumerate}
+\item If $G$ and $H$ are nonisomorphic and $\cdc(G)\cong\cdc(H)$,
+there is an odd $k\geq3$ such that one graph contains two vertex-disjoint
+copies of $C_k$ and the other contains $C_{2k}$.
+\item If $G$ is asymmetric and unstable, it contains vertex-disjoint
+copies of $C_k$ and $C_{2k}$ for some odd $k\geq3$.
+\end{enumerate}
+\end{theorem}
+
+Mizzi also assumes that the graphs are vertex-determining, meaning
+distinct vertices have distinct open neighborhoods. The proof below
+allows vertices with identical open neighborhoods.
+
+A two-fold isomorphism is a pair of bijections $(a,b)$ satisfying
+$G(x,y)\Longleftrightarrow H(ax,by)$, where a graph symbol denotes
+its adjacency predicate. A connected non-bipartite graph has a connected
+canonical double cover: a walk between any two base vertices can be taken
+with either parity by detouring to an odd cycle, going around it, and returning.
+The two layers therefore form the unique bipartition up to exchange.
+A cover isomorphism can be composed with the global exchange to preserve
+layers, and its restrictions to those layers yield a two-fold isomorphism.
+Likewise, an unexpected cover automorphism yields $(a,b)$ with $a\ne b$.
+These are also Theorems 3.1 and 2.1 of \cite{Mizzi} in the case needed here.
+
+\section{The orbit calculation}
+Suppose a permutation $p$ of $V(G)$ satisfies
+\begin{equation}\label{slide}
+ G(px,y)\ \Longleftrightarrow\ G(x,py).
+\end{equation}
+Choose an origin in each $p$-orbit. Index its vertices by $\Z/d\Z$ when
+its length is $d$, with $p$ adding one. Between orbits of lengths $d,e$,
+adjacency depends only on $i+j\bmod\gcd(d,e)$. Indeed, simultaneous shifts
+$(i,j)\mapsto(i+t,j-t)$ preserve adjacency. Two pairs of indices are
+related by such a shift exactly when their coordinate sums agree modulo
+$\gcd(d,e)$, by the Chinese remainder theorem for two arbitrary moduli.
+This applies also to two coordinates in the same orbit. In particular,
+edges between a fixed vertex and any orbit are all present or all absent.
+
+Make a graph $Q$ whose vertices are the moving orbits (those of size
+greater than one). Join distinct orbits in $Q$ if some edge joins them
+in $G$. The following calculation will be used twice.
+
+\begin{lemma}\label{lift}
+Let $O_0,\ldots,O_{k-1}$ form a simple odd cycle in $Q$. Suppose their
+lengths $d_i$ have a smallest member $m=d_0$.
+For each edge from $O_i$ to $O_{i+1}$, choose an integer $s_i$ representing
+an allowed sum modulo $\gcd(d_i,d_{i+1})$, with indices read cyclically.
+There is a collection of paths of length $k$, indexed by $x\in\Z/m\Z$,
+whose endpoints in $O_0$ have indices $x$ and $c-x$, where
+\[
+ c=s_{k-1}-s_{k-2}+\cdots-s_1+s_0.
+\]
+At each intermediate orbit the paths use distinct vertices. Consequently
+each fixed point of $x\mapsto c-x$ gives a simple $k$-cycle, and each
+transposed pair gives a simple $2k$-cycle. The resulting cycles are
+pairwise vertex-disjoint.
+\end{lemma}
+\begin{proof}
+Start with the representative $t_0(x)$ of $x$ between $0$ and $m-1$.
+Set $t_{i+1}(x)=s_i-t_i(x)$ in the integers for $0\leq i<k$. Visit the
+vertex of index $t_i(x)\bmod d_i$ in $O_i$, and interpret the last
+index in $O_0$. Each successive pair has integer sum $s_i$ and hence
+is an edge. For distinct starting labels $x,y$, the integer difference
+$t_i(x)-t_i(y)$ equals $\pm(t_0(x)-t_0(y))$. Its absolute value lies
+between $1$ and $m-1$, so the two indices are distinct modulo $d_i$.
+Oddness of $k$ gives
+$t_k(x)\equiv c-x\bmod m$. The $k$ orbits are distinct. A fixed
+label therefore closes a simple cycle after one traversal. A transposed
+pair closes after two traversals, with distinct vertices in every
+orbit on the two traversals. Different reflection orbits use disjoint
+labels throughout.
+\end{proof}
+
+\section{Two nonisomorphic base graphs}
+Use the first bijection $a$ of a two-fold isomorphism to put $H$ on
+$V(G)$, writing $B(x,y)=H(ax,ay)$. With $p=b^{-1}a$ we have
+$B(x,y)=G(x,py)$. Symmetry of $B$ and $G$ gives \eqref{slide}.
+For any nonnegative integer $q$,
+\[
+ B(p^qx,p^qy)=G(p^qx,p^{q+1}y)=G(x,p^{2q+1}y).
+\]
+Write the order of $p$ as $2^h u$ with $u$ odd and put $q=(u-1)/2$.
+This merely relabels $B$ and allows us to replace $p$ by $p^u$, of
+order $2^h$. Equation \eqref{slide} still holds. Thus $B(x,y)=G(x,py)$
+with every orbit length a power of two.
+
+Within a moving orbit, an allowed sum $s$ for $G$ would determine
+adjacency of every pair with sum $s\bmod d$. Looplessness of $G$
+rules out residues $2i$ and looplessness of $B$ rules out residues $2i+1$.
+These exhaust $\Z/d\Z$. Hence moving orbits contain no edges in either
+graph. The two graphs have the same pairs of interacting orbits,
+and between two distinct orbits the allowed sums for $B$ are those
+for $G$ shifted by $-1$.
+
+If $Q$ were bipartite, define a bijection $B\longrightarrow G$ by
+adding one to indices on one side and zero on the other, and fixing
+singleton orbits. On an interacting pair of moving orbits this adds
+one to the sum, exactly compensating for the shift in $B$. Adjacency
+and nonadjacency on all other pairs are preserved by the orbit
+calculation and the absence of internal edges. This would be an
+ordinary isomorphism. Hence $Q$ contains a simple odd cycle.
+
+The smallest orbit on this cycle has even order $m$. Rotate the
+cycle to begin at that orbit, choose
+sums $s_i$ for $G$, and apply Lemma~\ref{lift} twice. For $B$ choose
+$s_i-1$. Since there are an odd number of terms, its alternating sum
+is $c-1$. Exactly one of $c,c-1$ is even. Modulo even $m$, the equation
+$2x=c$ has two solutions for even $c$ and none for odd $c$. Thus one
+reflection has two fixed points, and the other has only transposed
+pairs. Lemma~\ref{lift} proves assertion 1.
+
+\section{An asymmetric unstable graph}
+Let $(a,b)$ be a two-fold automorphism with $a\ne b$. Symmetry of the
+graph gives the two-fold automorphism $(b,a)$ as well. Composition of
+the first pair with the inverse of the second gives $(g,g^{-1})$,
+where $g=ab^{-1}\ne1$. In particular $g$ satisfies \eqref{slide}.
+If the order $n$ of $g$ were even, $(g,g^{-1})^{n/2}$ would be a
+diagonal pair with a nonidentity entry. This would give an ordinary
+automorphism, so $n$ is odd. Each orbit length divides $n$, so all
+moving orbits have odd size at least three.
+
+Within a moving orbit of length $d$, every sum equals $2i\bmod d$ for some $i$,
+so looplessness rules out all internal edges. If the interaction graph
+$Q$ were bipartite, acting by $g$ on one side and $g^{-1}$ on the other,
+while fixing the singleton orbits, would preserve every adjacency:
+across moving orbits the sum is unchanged, and fixed vertices have
+constant adjacency on each orbit. This permutation moves points and
+would contradict asymmetry. Consequently $Q$ contains a simple odd cycle.
+Apply Lemma~\ref{lift} starting at a smallest orbit on that cycle.
+Since its size $m$ is odd, $x\mapsto c-x$ has exactly one fixed point,
+and its other $m-1$
+points form transposed pairs. One fixed point and one pair give the
+two vertex-disjoint cycles in assertion 2. This completes the proof.
+
+\section{Computation and verification}
+For a finite connected non-bipartite asymmetric graph, its set of
+simple-cycle lengths gives an obstruction to instability. If the set
+contains no pair $k,2k$ with $k$ odd, the canonical double cover has
+only its two expected automorphisms. Given an unexpected cover
+automorphism or a two-fold isomorphism between nonisomorphic bases,
+the proof also gives a procedure for extracting the required cycle
+witnesses. Compute the permutation orbits, find an odd cycle in their
+interaction graph, and trace the paths of Lemma~\ref{lift}.
+
+{\raggedright The accompanying file \texttt{Mizzi.lean} formalizes both assertions
+and the stronger disjointness conclusion in Lean~4.14.0. It uses the
+bundled standard library. In the directory containing the file, run
+\texttt{lean Mizzi.lean}. The public theorems are
+\texttt{common\_double\_cover} and
+\texttt{unstable\_asymmetric\_disjoint}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Mizzi}\raggedright R.~Mizzi, \emph{Lifting and Folding: A Framework for
+Unstable Graphs and TF-Cousins}, arXiv:2603.27559v4, 16 November 2026,
+especially \href{https://arxiv.org/html/2603.27559v4\#S7}{Section 7}.
+\end{thebibliography}
+\end{document}
